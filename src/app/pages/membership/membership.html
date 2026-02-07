@@ -1,0 +1,169 @@
+<div class="min-h-screen bg-white">
+  <!-- Hero -->
+  <div class="relative bg-gradient-to-r from-blue-900 to-blue-800 text-white overflow-hidden">
+    <div class="container mx-auto px-4 py-20 md:py-28">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Membership Plans For Every Goal</h1>
+        <p class="text-xl text-gray-300 mb-8">
+          Choose the perfect plan for your fitness journey. Cancel anytime, no commitment required.
+        </p>
+        <div class="flex items-center space-x-4">
+          <span class="text-lg">💰</span>
+          <span class="text-lg">No initiation fees • No long-term contracts • Free trial available</span>
+        </div>
+      </div>
+    </div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-gradient-to-l from-orange-500/20 to-transparent rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Period Toggle -->
+  <div class="container mx-auto px-4 -mt-8">
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 max-w-md mx-auto">
+      <div class="flex justify-center">
+        <div class="inline-flex items-center bg-gray-100 rounded-full p-1">
+          <button 
+            (click)="selectedPeriod = 'month'"
+            [class]="selectedPeriod === 'month' 
+              ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white' 
+              : 'text-gray-700'"
+            class="px-8 py-2 rounded-full font-semibold transition-colors">
+            Monthly
+          </button>
+          <button 
+            (click)="selectedPeriod = 'year'"
+            [class]="selectedPeriod === 'year' 
+              ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white' 
+              : 'text-gray-700'"
+            class="px-8 py-2 rounded-full font-semibold transition-colors">
+            Annual
+          </button>
+        </div>
+      </div>
+      @if (selectedPeriod === 'year') {
+        <p class="text-center text-green-600 font-semibold mt-4">
+          🎉 Save up to 20% with annual billing!
+        </p>
+      }
+    </div>
+  </div>
+
+  <!-- Membership Cards -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        @for (plan of getFilteredMemberships(); track plan.id) {
+          <div 
+            [class.relative]="plan.popular"
+            [class.transform]="plan.popular"
+            [class.-translate-y-4]="plan.popular"
+            class="h-full">
+            @if (plan.popular) {
+              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <span class="bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-6 py-2 rounded-full font-bold text-sm">
+                  MOST POPULAR
+                </span>
+              </div>
+            }
+            <div 
+              [class.border-2]="plan.popular"
+              [class.border-orange-500]="plan.popular"
+              [class.shadow-2xl]="plan.popular"
+              class="bg-white rounded-2xl shadow-lg h-full flex flex-col">
+              <!-- Header -->
+              <div class="p-8 pb-4">
+                <div class="h-12 w-12 rounded-lg bg-gradient-to-br {{ plan.color }} mb-4"></div>
+                <h3 class="text-2xl font-bold text-blue-900 mb-2">{{ plan.name }}</h3>
+                <div class="flex items-baseline mb-6">
+                  <span class="text-4xl font-bold text-blue-900">
+                    ${{ plan.period === 'month' ? plan.price : calculateAnnualPrice(plan.price) }}
+                  </span>
+                  <span class="text-gray-600 ml-2">/{{ plan.period }}</span>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div class="px-8 flex-1">
+                <ul class="space-y-3 mb-8">
+                  @for (feature of plan.features; track feature) {
+                    <li class="flex items-center">
+                      <span class="text-green-500 mr-3">✓</span>
+                      <span class="text-gray-700">{{ feature }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <!-- Action -->
+              <div class="p-8 pt-4">
+                <button 
+                  [class]="plan.popular 
+                    ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white' 
+                    : 'bg-gradient-to-r from-blue-900 to-blue-800 text-white'"
+                  class="w-full py-3 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity">
+                  Select Plan
+                </button>
+                @if (plan.period === 'year') {
+                  <p class="text-center text-gray-600 text-sm mt-3">
+                    <!-- Equivalent to ${{ Math.floor(plan.price * 0.8) }}/month -->
+                  </p>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Features Comparison -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 mb-16">
+        <h2 class="text-3xl font-bold text-center text-blue-900 mb-12">All Memberships Include</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (feature of features; track feature.text) {
+            <div class="flex items-center space-x-4 p-4 hover:bg-gray-50 rounded-lg">
+              <span class="text-3xl">{{ feature.icon }}</span>
+              <span class="font-medium text-gray-800">{{ feature.text }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-blue-900 mb-12">Frequently Asked Questions</h2>
+      <div class="max-w-3xl mx-auto">
+        <div class="space-y-6">
+          @for (faq of faqs; track faq.question) {
+            <div class="border border-gray-200 rounded-xl p-6 hover:border-orange-300 transition-colors">
+              <h3 class="text-xl font-bold text-blue-900 mb-3">{{ faq.question }}</h3>
+              <p class="text-gray-700">{{ faq.answer }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-r from-blue-900 to-blue-800">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Start Your Journey?</h2>
+      <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+        Get your first week free with any membership plan. No credit card required for trial.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="#" 
+          class="bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-8 py-3 rounded-full font-bold text-lg hover:shadow-xl transition-shadow">
+          Start Free Trial
+        </a>
+        <a 
+          href="#" 
+          class="border-2 border-white text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-white hover:text-blue-900 transition-all">
+          Schedule Tour
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

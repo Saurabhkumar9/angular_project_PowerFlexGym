@@ -1,0 +1,182 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Dashboard Header -->
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-2xl font-bold text-blue-900">Welcome back, John! 👋</h1>
+          <p class="text-gray-600">Here's your fitness progress overview</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <span class="text-2xl">🔔</span>
+            <span class="absolute -top-1 -right-1 w-2 h-2 bg-orange-500 rounded-full"></span>
+          </div>
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-900 to-orange-500 rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Sidebar -->
+      <aside class="lg:w-64">
+        <div class="bg-white rounded-2xl shadow-lg p-4 sticky top-8">
+          <nav class="space-y-2">
+            @for (item of menuItems; track item.label) {
+              <a 
+                [class]="item.active 
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-800 text-white' 
+                  : 'text-gray-700 hover:bg-gray-100'"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition-colors">
+                <span class="text-xl">{{ item.icon }}</span>
+                <span>{{ item.label }}</span>
+              </a>
+            }
+          </nav>
+          
+          <!-- Points Card -->
+          <div class="mt-8 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-xl p-5 text-white">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">🏆</span>
+              <span class="text-sm bg-white/20 px-3 py-1 rounded-full">Premium</span>
+            </div>
+            <h3 class="font-bold text-lg mb-1">Fitness Points</h3>
+            <p class="text-3xl font-bold mb-2">2,850</p>
+            <p class="text-sm opacity-90">Earn 150 more points to level up!</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          @for (stat of stats; track stat.label) {
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">{{ stat.icon }}</span>
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br {{ stat.color }} opacity-10"></div>
+              </div>
+              <p class="text-gray-600 text-sm mb-1">{{ stat.label }}</p>
+              <p class="text-2xl font-bold text-blue-900">{{ stat.value }}</p>
+            </div>
+          }
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <!-- Weekly Activity -->
+          <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-blue-900 mb-6">Weekly Activity</h3>
+            <div class="flex items-end justify-between h-48 pt-8">
+              @for (day of weeklyActivity; track day.day) {
+                <div class="flex flex-col items-center">
+                  <div 
+                    class="w-10 rounded-t-lg bg-gradient-to-t from-blue-900 to-blue-500"
+                    [style.height]="day.value + '%'">
+                  </div>
+                  <span class="mt-2 text-gray-600">{{ day.day }}</span>
+                  <span class="text-sm font-bold text-blue-900">{{ day.value }}%</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Nutrition Breakdown -->
+          <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-blue-900 mb-6">Nutrition Breakdown</h3>
+            <div class="flex items-center h-48">
+              <div class="flex-1">
+                <div class="flex items-center mb-4">
+                  <div class="w-32 h-32 rounded-full border-8 border-gray-200 relative overflow-hidden">
+                    @for (item of nutrition; track item.type; let i = $index) {
+                      <div 
+                        class="absolute top-0 left-0 w-full h-full"
+                        >
+                        <div class="{{ item.color }} w-full h-full"></div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="flex-1 space-y-4">
+                @for (item of nutrition; track item.type) {
+                  <div class="flex items-center">
+                    <div class="w-4 h-4 {{ item.color }} rounded mr-3"></div>
+                    <div class="flex-1">
+                      <div class="flex justify-between mb-1">
+                        <span class="font-medium">{{ item.type }}</span>
+                        <span class="font-bold text-blue-900">{{ item.value }}%</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          class="h-2 rounded-full {{ item.color }}"
+                          [style.width]="item.value + '%'">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Workouts -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-blue-900">Recent Workouts</h3>
+            <a href="#" class="text-orange-500 font-semibold hover:underline">View All</a>
+          </div>
+          <div class="space-y-4">
+            @for (workout of recentWorkouts; track workout.name) {
+              <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                <div class="flex items-center space-x-4">
+                  <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center">
+                    <span class="text-white text-xl">🏋️</span>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-blue-900">{{ workout.name }}</h4>
+                    <div class="flex items-center space-x-4 text-sm text-gray-600">
+                      <span>{{ workout.type }}</span>
+                      <span>•</span>
+                      <span>{{ workout.duration }}</span>
+                      <span>•</span>
+                      <span>{{ workout.date }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-blue-900">{{ workout.calories }} cal</div>
+                  <div class="text-sm text-gray-600">Burned</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="text-xl font-bold text-blue-900 mb-6">Your Achievements</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            @for (achievement of achievements; track achievement.name) {
+              <div class="border border-gray-200 rounded-xl p-4 text-center hover:border-orange-300 transition-colors">
+                <span class="text-3xl mb-2 block">{{ achievement.icon }}</span>
+                <h4 class="font-bold text-blue-900 mb-2">{{ achievement.name }}</h4>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                  <div 
+                    class="h-2 rounded-full bg-gradient-to-r from-orange-500 to-yellow-500"
+                    [style.width]="achievement.progress + '%'">
+                  </div>
+                </div>
+                <span class="text-sm font-bold text-blue-900">{{ achievement.progress }}%</span>
+              </div>
+            }
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

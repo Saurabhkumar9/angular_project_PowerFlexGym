@@ -1,0 +1,111 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-16">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Meet Our Expert Trainers</h1>
+      <p class="text-xl text-gray-300 max-w-3xl">
+        Certified professionals dedicated to helping you achieve your fitness goals with personalized training programs.
+      </p>
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="container mx-auto px-4 -mt-8">
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+      <!-- Search Bar -->
+      <div class="mb-6">
+        <div class="relative max-w-2xl mx-auto">
+          <input 
+            type="text" 
+            [(ngModel)]="searchQuery"
+            placeholder="Search trainers by name, specialty, or skills..."
+            class="w-full px-6 py-4 pl-14 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+          <span class="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl">
+            🔍
+          </span>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="overflow-x-auto pb-4">
+        <div class="flex space-x-2 min-w-max">
+          @for (category of categories; track category) {
+            <button 
+              (click)="selectCategory(category)"
+              [class]="selectedCategory === category 
+                ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white' 
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+              class="px-6 py-2 rounded-full font-medium whitespace-nowrap transition-colors">
+              {{ category }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="text-gray-600 mt-4">
+        Showing {{ filteredTrainers.length }} of {{ trainers.length }} trainers
+      </div>
+    </div>
+
+    <!-- Trainers Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+      @for (trainer of filteredTrainers; track trainer.id) {
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+          <!-- Trainer Image -->
+          <div class="h-56 relative">
+            <div class="w-full h-full bg-gradient-to-br {{ trainer.imageColor }}"></div>
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+              <span class="font-bold text-blue-900">⭐ {{ trainer.rating }}</span>
+            </div>
+            <div class="absolute bottom-4 left-4">
+              <div class="bg-orange-500 text-white px-3 py-1 rounded-lg text-sm font-bold">
+                {{ trainer.experience }}+ years
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer Info -->
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-blue-900 mb-1">{{ trainer.name }}</h3>
+            <p class="text-gray-600 mb-3">{{ trainer.specialty }}</p>
+            
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-2 mb-4">
+              @for (tag of trainer.tags; track tag) {
+                <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                  {{ tag }}
+                </span>
+              }
+            </div>
+            
+            <p class="text-gray-700 mb-6 text-sm">{{ trainer.description }}</p>
+            
+            <!-- Action Buttons -->
+            <div class="flex space-x-3">
+              <button 
+                class="flex-1 bg-gradient-to-r from-blue-900 to-blue-800 text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                Book Session
+              </button>
+              <button 
+                class="flex-1 border border-blue-900 text-blue-900 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+                View Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-2xl p-8 md:p-12 text-center text-white mb-16">
+      <h2 class="text-3xl font-bold mb-4">Become a PowerFlexGym Trainer</h2>
+      <p class="text-xl mb-6 max-w-2xl mx-auto">
+        Join our team of elite fitness professionals and help transform lives.
+      </p>
+      <button class="bg-white text-orange-600 px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors">
+        Apply Now
+      </button>
+    </div>
+  </div>
+</div>

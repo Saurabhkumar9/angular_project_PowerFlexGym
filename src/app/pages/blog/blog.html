@@ -1,0 +1,168 @@
+<div class="min-h-screen bg-white">
+  <!-- Hero -->
+  <div class="relative bg-gradient-to-r from-blue-900 to-blue-800 text-white overflow-hidden">
+    <div class="container mx-auto px-4 py-20 md:py-28">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Fitness Insights & Knowledge</h1>
+        <p class="text-xl text-gray-300 mb-8">
+          Evidence-based articles, expert advice, and the latest trends in fitness, nutrition, and wellness.
+        </p>
+        <div class="flex items-center space-x-4">
+          <span class="text-lg">📚</span>
+          <span class="text-lg">Backed by science • Written by experts • Updated weekly</span>
+        </div>
+      </div>
+    </div>
+    <div class="absolute -bottom-24 left-0 w-96 h-96 bg-gradient-to-r from-orange-500/20 to-transparent rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="container mx-auto px-4 -mt-8">
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+      <!-- Search -->
+      <div class="mb-6">
+        <div class="relative max-w-2xl mx-auto">
+          <input 
+            type="text" 
+            [value]="searchQuery"
+            (input)="onSearchChange($event)"
+            placeholder="Search articles, topics, or authors..."
+            class="w-full px-6 py-4 pl-14 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+          <span class="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl">
+            🔍
+          </span>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div>
+        <h3 class="font-semibold text-gray-700 mb-3 text-center">Browse Topics</h3>
+        <div class="flex flex-wrap gap-2 justify-center">
+          @for (category of categories; track category) {
+            <button 
+              (click)="selectCategory(category)"
+              [class]="selectedCategory === category 
+                ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white' 
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+              class="px-4 py-2 rounded-full font-medium transition-colors">
+              {{ category }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Posts -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-blue-900 mb-8">Featured Articles</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        @for (post of featuredPosts; track post.title) {
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="h-64 bg-gradient-to-br from-blue-900 to-orange-500"></div>
+            <div class="p-8">
+              <div class="flex items-center justify-between mb-4">
+                <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-semibold">
+                  {{ post.category }}
+                </span>
+                <span class="text-gray-600">⏱️ {{ post.readTime }} read</span>
+              </div>
+              <h3 class="text-2xl font-bold text-blue-900 mb-3">{{ post.title }}</h3>
+              <p class="text-gray-700 mb-6">{{ post.excerpt }}</p>
+              <button class="text-blue-900 font-bold hover:text-orange-500 transition-colors">
+                Read Full Article →
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- All Posts -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-blue-900">Latest Articles</h2>
+        <div class="text-gray-600">
+          {{ filteredPosts.length }} articles found
+        </div>
+      </div>
+
+      @if (filteredPosts.length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          @for (post of filteredPosts; track post.id) {
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow border border-gray-100">
+              <!-- Image -->
+              <div class="h-48 bg-gradient-to-br {{ post.imageColor }}"></div>
+              
+              <!-- Content -->
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">
+                    {{ post.category }}
+                  </span>
+                  <div class="flex items-center text-gray-600 text-sm">
+                    <span class="mr-2">⏱️</span>
+                    <span>{{ post.readTime }}</span>
+                  </div>
+                </div>
+                
+                <h3 class="text-xl font-bold text-blue-900 mb-3">{{ post.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ post.excerpt }}</p>
+                
+                <div class="flex items-center justify-between pt-4 border-t">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gray-400 to-gray-600 mr-3"></div>
+                    <div>
+                      <p class="font-medium text-gray-800 text-sm">{{ post.author }}</p>
+                      <p class="text-gray-600 text-sm">{{ post.date }}</p>
+                    </div>
+                  </div>
+                  <button class="text-orange-500 hover:text-orange-600 font-semibold">
+                    Read →
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="text-center py-16">
+          <div class="text-6xl mb-4">📝</div>
+          <h3 class="text-2xl font-bold text-gray-700 mb-2">No articles found</h3>
+          <p class="text-gray-600 mb-6">Try a different search or category</p>
+          <button 
+            (click)="selectCategory('All Topics'); searchQuery = ''; filterPosts()"
+            class="bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-shadow">
+            Clear Filters
+          </button>
+        </div>
+      }
+
+      <!-- Newsletter -->
+      <div class="bg-gradient-to-r from-blue-900 to-blue-800 rounded-2xl p-8 md:p-12 text-center text-white">
+        <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+        <p class="text-xl mb-6 max-w-2xl mx-auto">
+          Get the latest fitness tips, research updates, and exclusive content delivered to your inbox.
+        </p>
+        <div class="max-w-md mx-auto">
+          <div class="flex">
+            <input 
+              type="email" 
+              placeholder="Your email address"
+              class="flex-grow px-6 py-3 rounded-l-lg text-gray-900 focus:outline-none">
+            <button 
+              class="bg-gradient-to-r from-orange-500 to-yellow-500 px-6 py-3 rounded-r-lg font-bold hover:opacity-90 transition-opacity">
+              Subscribe
+            </button>
+          </div>
+          <p class="text-gray-300 text-sm mt-3">
+            No spam. Unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
